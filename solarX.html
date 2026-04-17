@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarX Power Bank</title>
+
+<style>
+body { margin:0; font-family:'Segoe UI',sans-serif; background:linear-gradient(135deg,#0a0a0f,#1a0033,#000); color:white; }
+section{ padding:30px 15px; }
+.hero{text-align:center;} .hero h1{font-size:2.2rem;color:#00ffcc;}
+.btn{padding:10px 20px;margin:8px;border:none;border-radius:25px;background:linear-gradient(45deg,#00ffcc,#7f00ff);color:black;font-weight:bold;}
+.features{display:flex;flex-direction:column;align-items:center;}
+.feature-card{width:90%;background:rgba(255,255,255,0.05);margin:10px;padding:15px;border-radius:12px;text-align:center;}
+.dashboard{text-align:center;}
+.battery-bar{width:90%;height:18px;background:#333;border-radius:10px;margin:15px auto;}
+.battery-fill{height:100%;width:70%;background:#00ffcc;border-radius:10px;}
+.status-box{background:rgba(255,255,255,0.05);margin:8px auto;padding:10px;border-radius:10px;width:90%;}
+.controls{text-align:center;}
+.control-btn{margin:6px;padding:10px 15px;border-radius:8px;border:none;background:#7f00ff;color:white;}
+.pricing{display:flex;flex-direction:column;align-items:center;}
+.price-card{width:90%;background:rgba(255,255,255,0.05);margin:10px;padding:20px;border-radius:12px;text-align:center;}
+.contact{text-align:center;}
+input,textarea{width:90%;padding:10px;margin:8px;border-radius:8px;border:none;}
+footer{text-align:center;padding:15px;background:black;}
+</style>
+</head>
+
+<body>
+<section class="hero">
+<h1>SolarX Power Bank</h1>
+<p>Power Anywhere with the Sun ☀️</p>
+<button class="btn">Buy Now</button>
+<button class="btn">Learn More</button>
+</section>
+
+<section class="features">
+<div class="feature-card">☀️ Solar Charging</div>
+<div class="feature-card">⚡ Fast Charging (Type-C)</div>
+<div class="feature-card">🔋 Battery Indicator</div>
+<div class="feature-card">🌡 Temperature Monitoring</div>
+<div class="feature-card">🎒 Portable Design</div>
+</section>
+
+<section class="dashboard">
+<h2>Live Dashboard</h2>
+<div class="battery-bar"><div class="battery-fill" id="batteryFill"></div></div>
+<div class="status-box">🔋 Battery: <span id="batteryText">70%</span></div>
+<div class="status-box">☀️ Solar Charging: <span id="solar">ON</span></div>
+<div class="status-box">⚡ Fast Charging: <span id="fast">OFF</span></div>
+<div class="status-box">🌡 Temperature: <span id="temp">32°C</span></div>
+</section>
+
+<section class="controls">
+<h2>Smart Controls</h2>
+<h3>🔊 Make Power Bank Scream</h3>
+<button class="control-btn" onclick="alert('Buzzer Activated')">Activate</button>
+<h3>💡 Light Levels</h3>
+<button class="control-btn" onclick="setLight(1)">Low</button>
+<button class="control-btn" onclick="setLight(2)">Medium</button>
+<button class="control-btn" onclick="setLight(3)">High</button>
+</section>
+
+<section class="pricing">
+<div class="price-card"><h3>Basic</h3><p>₹999</p><button class="btn">Buy</button></div>
+<div class="price-card"><h3>Pro</h3><p>₹1499</p><button class="btn">Buy</button></div>
+<div class="price-card"><h3>Ultra</h3><p>₹1999</p><button class="btn">Buy</button></div>
+</section>
+
+<section class="contact">
+<h2>Contact</h2>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn">Send</button>
+</section>
+
+<footer><p>© 2026 SolarX Tech</p></footer>
+
+<script>
+function setLight(level){ alert("Light level "+level); }
+let battery=70,solarOn=true,fastOn=false;
+setInterval(()=>{
+ battery=(battery+1)%100;
+ document.getElementById("batteryFill").style.width=battery+"%";
+ document.getElementById("batteryText").innerText=battery+"%";
+ solarOn=!solarOn; fastOn=!fastOn;
+ document.getElementById("solar").innerText=solarOn?"ON":"OFF";
+ document.getElementById("fast").innerText=fastOn?"ON":"OFF";
+},3000);
+</script>
+
+</body>
+</html>
